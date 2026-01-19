@@ -44,10 +44,13 @@ class LLMClientFactory:
         elif provider == 'openrouter':
             from services.llm_processing.clients.openrouter_client import OpenRouterClient
             return OpenRouterClient()
+        elif provider == 'deepseek':
+            from services.llm_processing.clients.deepseek_client import DeepSeekClient
+            return DeepSeekClient()
         else:
             raise ValueError(
                 f"Unknown LLM provider: {provider}. "
-                f"Supported providers are: 'groq', 'openrouter'"
+                f"Supported providers are: 'groq', 'openrouter', 'deepseek'"
             )
 
     @staticmethod
@@ -58,4 +61,4 @@ class LLMClientFactory:
         Returns:
             List of provider names
         """
-        return ['groq', 'openrouter']
+        return ['groq', 'openrouter', 'deepseek']

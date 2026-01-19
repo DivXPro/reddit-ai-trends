@@ -45,6 +45,12 @@ LLM_PROVIDERS = {
         "model": os.getenv("OPENROUTER_MODEL", "deepseek/deepseek-r1-distill-llama-70b:free"),
         "temperature": float(os.getenv("LLM_TEMPERATURE", "1")),
         "max_tokens": int(os.getenv("LLM_MAX_TOKENS", "4096"))
+    },
+    "deepseek": {
+        "api_key": os.getenv("DEEPSEEK_API_KEY"),
+        "model": os.getenv("DEEPSEEK_MODEL", "deepseek-chat"),
+        "temperature": float(os.getenv("LLM_TEMPERATURE", "1.0")),
+        "max_tokens": int(os.getenv("LLM_MAX_TOKENS", "4096"))
     }
 }
 
